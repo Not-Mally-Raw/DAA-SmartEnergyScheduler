@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="800" xmlns="http://www.w3.org/2000/svg">
+<defs>
+    <style>
+        .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #333; }
+        .subtitle { font-family: Arial, sans-serif; font-size: 14px; fill: #666; }
+        .component-label { font-family: Arial, sans-serif; font-size: 12px; fill: #000; }
+        .ml-label { font-family: Arial, sans-serif; font-size: 10px; fill: #0066AA; }
+        .power-label { font-family: Arial, sans-serif; font-size: 10px; fill: #FF6600; }
+        .wire { stroke-width: 2; fill: none; }
+        .wire-power { stroke: #FF0000; }
+        .wire-ground { stroke: #000000; }
+        .wire-signal { stroke: #00AA00; }
+        .component-esp32 { fill: #333333; stroke: #000; stroke-width: 2; }
+        .component-led { stroke: #000; stroke-width: 1; }
+        .component-relay { fill: #0066AA; stroke: #000; stroke-width: 2; }
+        .led-on { fill: #00FF00; }
+        .led-off { fill: #FF0000; }
+    </style>
+</defs>
+<text x="600" y="30" class="title" text-anchor="middle">Smart Grid ML Energy Management System</text>
+<text x="600" y="50" class="subtitle" text-anchor="middle">Circuit Diagram - Generated from ML Predictions</text>
+
+<rect x="500" y="200" width="100" height="60" class="component-esp32"/>
+<text x="550" y="235" class="component-label" text-anchor="middle">ESP32</text>
+
+<circle cx="200" cy="350" r="8" class="component-led led-on"/>
+<text x="200" y="335" class="component-label" text-anchor="middle">Washer</text>
+
+<rect x="185" y="370" width="30" height="20" class="component-relay"/>
+<text x="200" y="405" class="power-label" text-anchor="middle">2.5kW</text>
+
+<text x="225" y="350" class="ml-label">ML: 85%</text>
+
+<line x1="550" y1="260" x2="200" y2="342" class="wire wire-signal"/>
+<line x1="550" y1="260" x2="200" y2="370" class="wire wire-signal"/>
+
+<circle cx="400" cy="350" r="8" class="component-led led-off"/>
+<text x="400" y="335" class="component-label" text-anchor="middle">Dryer</text>
+
+<rect x="385" y="370" width="30" height="20" class="component-relay"/>
+<text x="400" y="405" class="power-label" text-anchor="middle">3.0kW</text>
+
+<text x="425" y="350" class="ml-label">ML: 72%</text>
+
+<line x1="550" y1="260" x2="400" y2="342" class="wire wire-signal"/>
+<line x1="550" y1="260" x2="400" y2="370" class="wire wire-signal"/>
+
+<circle cx="600" cy="350" r="8" class="component-led led-on"/>
+<text x="600" y="335" class="component-label" text-anchor="middle">Dishwasher</text>
+
+<rect x="585" y="370" width="30" height="20" class="component-relay"/>
+<text x="600" y="405" class="power-label" text-anchor="middle">1.8kW</text>
+
+<text x="625" y="350" class="ml-label">ML: 91%</text>
+
+<line x1="550" y1="260" x2="600" y2="342" class="wire wire-signal"/>
+<line x1="550" y1="260" x2="600" y2="370" class="wire wire-signal"/>
+
+<circle cx="200" cy="500" r="8" class="component-led led-off"/>
+<text x="200" y="485" class="component-label" text-anchor="middle">Ac</text>
+
+<rect x="185" y="520" width="30" height="20" class="component-relay"/>
+<text x="200" y="555" class="power-label" text-anchor="middle">4.0kW</text>
+
+<text x="225" y="500" class="ml-label">ML: 68%</text>
+
+<line x1="550" y1="260" x2="200" y2="492" class="wire wire-signal"/>
+<line x1="550" y1="260" x2="200" y2="520" class="wire wire-signal"/>
+
+<circle cx="400" cy="500" r="8" class="component-led led-on"/>
+<text x="400" y="485" class="component-label" text-anchor="middle">Water Heater</text>
+
+<rect x="385" y="520" width="30" height="20" class="component-relay"/>
+<text x="400" y="555" class="power-label" text-anchor="middle">2.8kW</text>
+
+<text x="425" y="500" class="ml-label">ML: 94%</text>
+
+<line x1="550" y1="260" x2="400" y2="492" class="wire wire-signal"/>
+<line x1="550" y1="260" x2="400" y2="520" class="wire wire-signal"/>
+
+<circle cx="600" cy="500" r="8" class="component-led led-on"/>
+<text x="600" y="485" class="component-label" text-anchor="middle">Ev Charger</text>
+
+<rect x="585" y="520" width="30" height="20" class="component-relay"/>
+<text x="600" y="555" class="power-label" text-anchor="middle">7.2kW</text>
+
+<text x="625" y="500" class="ml-label">ML: 88%</text>
+
+<line x1="550" y1="260" x2="600" y2="492" class="wire wire-signal"/>
+<line x1="550" y1="260" x2="600" y2="520" class="wire wire-signal"/>
+
+<text x="50" y="780" class="subtitle">Generated: 2025-10-31 09:01:23</text>
+</svg>

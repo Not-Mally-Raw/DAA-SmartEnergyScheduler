@@ -1,0 +1,442 @@
+
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>🔥 Smart Grid Circuit Simulator</title>
+            <style>
+                body {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    margin: 0;
+                    padding: 20px;
+                    font-family: 'Arial', sans-serif;
+                }
+                
+                .simulator-container {
+                    background: rgba(255, 255, 255, 0.95);
+                    border-radius: 20px;
+                    padding: 20px;
+                    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+                    max-width: 900px;
+                    margin: 0 auto;
+                }
+                
+                .title {
+                    text-align: center;
+                    color: #2c3e50;
+                    font-size: 2.5em;
+                    margin-bottom: 20px;
+                    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+                }
+                
+                #circuitCanvas {
+                    border: 3px solid #34495e;
+                    border-radius: 15px;
+                    background: #1a1a1a;
+                    box-shadow: inset 0 0 50px rgba(0,0,0,0.5);
+                    display: block;
+                    margin: 0 auto;
+                }
+                
+                .control-panel {
+                    display: flex;
+                    justify-content: space-around;
+                    margin-top: 20px;
+                    flex-wrap: wrap;
+                }
+                
+                .appliance-control {
+                    background: linear-gradient(45deg, #3498db, #2980b9);
+                    border: none;
+                    color: white;
+                    padding: 12px 24px;
+                    border-radius: 25px;
+                    cursor: pointer;
+                    margin: 5px;
+                    font-weight: bold;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+                }
+                
+                .appliance-control:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+                }
+                
+                .appliance-control.active {
+                    background: linear-gradient(45deg, #e74c3c, #c0392b);
+                    animation: pulse 2s infinite;
+                }
+                
+                @keyframes pulse {
+                    0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+                    70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+                    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+                }
+                
+                .power-display {
+                    background: #2c3e50;
+                    color: #ecf0f1;
+                    padding: 15px;
+                    border-radius: 10px;
+                    margin-top: 20px;
+                    text-align: center;
+                    font-size: 1.2em;
+                }
+                
+                .legend {
+                    display: flex;
+                    justify-content: space-around;
+                    margin-top: 15px;
+                    font-size: 0.9em;
+                }
+                
+                .legend-item {
+                    display: flex;
+                    align-items: center;
+                }
+                
+                .legend-color {
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    margin-right: 8px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="simulator-container">
+                <h1 class="title">⚡ Smart Grid Circuit Simulator ⚡</h1>
+                
+                <canvas id="circuitCanvas" width="800" height="500"></canvas>
+                
+                <div class="control-panel">
+                    
+                <button class="appliance-control active" 
+                        onclick="toggleAppliance('washer')"
+                        id="btn_washer">
+                    Washer (2.5kW)
+                </button>
+            
+                <button class="appliance-control " 
+                        onclick="toggleAppliance('dryer')"
+                        id="btn_dryer">
+                    Dryer (3.0kW)
+                </button>
+            
+                <button class="appliance-control active" 
+                        onclick="toggleAppliance('dishwasher')"
+                        id="btn_dishwasher">
+                    Dishwasher (1.8kW)
+                </button>
+            
+                <button class="appliance-control active" 
+                        onclick="toggleAppliance('ac')"
+                        id="btn_ac">
+                    Ac (4.0kW)
+                </button>
+            
+                <button class="appliance-control active" 
+                        onclick="toggleAppliance('water_heater')"
+                        id="btn_water_heater">
+                    Water Heater (2.8kW)
+                </button>
+            
+                <button class="appliance-control " 
+                        onclick="toggleAppliance('ev_charger')"
+                        id="btn_ev_charger">
+                    Ev Charger (7.2kW)
+                </button>
+            
+                </div>
+                
+                <div class="power-display">
+                    <div id="totalPower">Total Power Consumption: <span id="powerValue">0.0</span> kW</div>
+                    <div>Peak Demand Charge: $<span id="demandCost">0.00</span></div>
+                    <div>Grid Stability: <span id="gridStability">100%</span></div>
+                </div>
+                
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #00ff00;"></div>
+                        <span>Active Appliance</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ff4444;"></div>
+                        <span>Inactive Appliance</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #ffff00;"></div>
+                        <span>Power Flow</span>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                
+        // Circuit simulator JavaScript
+        const canvas = document.getElementById('circuitCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let appliances = {"washer": {"x": 150, "y": 200, "color": "#FF6B6B", "power": 2.5, "status": true}, "dryer": {"x": 300, "y": 200, "color": "#4ECDC4", "power": 3.0, "status": false}, "dishwasher": {"x": 450, "y": 200, "color": "#45B7D1", "power": 1.8, "status": true}, "ac": {"x": 600, "y": 200, "color": "#96CEB4", "power": 4.0, "status": true}, "water_heater": {"x": 150, "y": 350, "color": "#FFEAA7", "power": 2.8, "status": true}, "ev_charger": {"x": 300, "y": 350, "color": "#DDA0DD", "power": 7.2, "status": false}};
+        let animationFrame = 0;
+        let powerFlowParticles = [];
+        
+        // Grid connection points
+        const grid = {"x": 400, "y": 100};
+        const meter = {"x": 400, "y": 150};
+        
+        class PowerParticle {
+            constructor(startX, startY, endX, endY, color) {
+                this.x = startX;
+                this.y = startY;
+                this.targetX = endX;
+                this.targetY = endY;
+                this.color = color;
+                this.speed = 0.05;
+                this.life = 1.0;
+            }
+            
+            update() {
+                this.x += (this.targetX - this.x) * this.speed;
+                this.y += (this.targetY - this.y) * this.speed;
+                this.life -= 0.01;
+                return this.life > 0;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 4, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+        
+        function drawCircuit() {
+            // Clear canvas with gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 800, 500);
+            gradient.addColorStop(0, '#0f0f23');
+            gradient.addColorStop(1, '#1a1a2e');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 800, 500);
+            
+            // Draw grid connection
+            drawGridConnection();
+            
+            // Draw smart meter
+            drawSmartMeter();
+            
+            // Draw main power lines
+            drawPowerLines();
+            
+            // Draw appliances
+            drawAppliances();
+            
+            // Draw power flow animation
+            updatePowerFlow();
+            
+            // Draw real-time data overlay
+            drawDataOverlay();
+        }
+        
+        function drawGridConnection() {
+            // Grid connection symbol
+            ctx.strokeStyle = '#00ff88';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(grid.x - 30, grid.y);
+            ctx.lineTo(grid.x + 30, grid.y);
+            ctx.moveTo(grid.x - 20, grid.y - 10);
+            ctx.lineTo(grid.x + 20, grid.y - 10);
+            ctx.moveTo(grid.x - 10, grid.y - 20);
+            ctx.lineTo(grid.x + 10, grid.y - 20);
+            ctx.stroke();
+            
+            // Grid label
+            ctx.fillStyle = '#00ff88';
+            ctx.font = 'bold 14px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('GRID', grid.x, grid.y - 30);
+        }
+        
+        function drawSmartMeter() {
+            // Smart meter box
+            ctx.fillStyle = '#333';
+            ctx.fillRect(meter.x - 25, meter.y - 15, 50, 30);
+            ctx.strokeStyle = '#00aaff';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(meter.x - 25, meter.y - 15, 50, 30);
+            
+            // Digital display simulation
+            ctx.fillStyle = '#00ff00';
+            ctx.font = '10px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('METER', meter.x, meter.y + 5);
+        }
+        
+        function drawPowerLines() {
+            ctx.strokeStyle = '#ffff00';
+            ctx.lineWidth = 3;
+            
+            // Main line from grid to meter
+            ctx.beginPath();
+            ctx.moveTo(grid.x, grid.y);
+            ctx.lineTo(meter.x, meter.y);
+            ctx.stroke();
+            
+            // Distribution lines to appliances
+            Object.entries(appliances).forEach(([name, app]) => {
+                if (app.status) {
+                    ctx.beginPath();
+                    ctx.moveTo(meter.x, meter.y);
+                    ctx.lineTo(app.x, app.y);
+                    ctx.stroke();
+                    
+                    // Add power flow particles
+                    if (Math.random() < 0.3) {
+                        powerFlowParticles.push(
+                            new PowerParticle(meter.x, meter.y, app.x, app.y, '#ffff00')
+                        );
+                    }
+                }
+            });
+        }
+        
+        function drawAppliances() {
+            Object.entries(appliances).forEach(([name, app]) => {
+                // Appliance circle
+                ctx.fillStyle = app.status ? '#00ff00' : '#ff4444';
+                ctx.beginPath();
+                ctx.arc(app.x, app.y, 25, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Appliance border with glow effect
+                ctx.strokeStyle = app.color;
+                ctx.lineWidth = app.status ? 4 : 2;
+                ctx.shadowColor = app.status ? app.color : 'transparent';
+                ctx.shadowBlur = app.status ? 15 : 0;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+                
+                // Appliance icon/text
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 10px Arial';
+                ctx.textAlign = 'center';
+                const shortName = name.substring(0, 4).toUpperCase();
+                ctx.fillText(shortName, app.x, app.y + 3);
+                
+                // Power consumption display
+                if (app.status) {
+                    ctx.fillStyle = app.color;
+                    ctx.font = '12px Arial';
+                    ctx.fillText(`${app.power}kW`, app.x, app.y + 45);
+                }
+                
+                // Connection point
+                ctx.fillStyle = '#fff';
+                ctx.beginPath();
+                ctx.arc(app.x, app.y - 25, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+        }
+        
+        function updatePowerFlow() {
+            // Update and draw power particles
+            powerFlowParticles = powerFlowParticles.filter(particle => {
+                particle.update();
+                particle.draw();
+                return particle.life > 0;
+            });
+        }
+        
+        function drawDataOverlay() {
+            // Real-time timestamp
+            ctx.fillStyle = '#00aaff';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'left';
+            const now = new Date();
+            ctx.fillText(`Time: ${now.toLocaleTimeString()}`, 20, 30);
+            
+            // Animation frame counter
+            ctx.fillText(`Frame: ${animationFrame}`, 20, 50);
+            
+            // Active appliances count
+            const activeCount = Object.values(appliances).filter(app => app.status).length;
+            ctx.fillText(`Active: ${activeCount}/6`, 20, 70);
+        }
+        
+        function toggleAppliance(applianceName) {
+            appliances[applianceName].status = !appliances[applianceName].status;
+            
+            // Update button appearance
+            const button = document.getElementById(`btn_${applianceName}`);
+            if (appliances[applianceName].status) {
+                button.classList.add('active');
+            } else {
+                button.classList.remove('active');
+            }
+            
+            updatePowerDisplay();
+        }
+        
+        function updatePowerDisplay() {
+            let totalPower = 0;
+            Object.values(appliances).forEach(app => {
+                if (app.status) {
+                    totalPower += app.power;
+                }
+            });
+            
+            document.getElementById('powerValue').textContent = totalPower.toFixed(1);
+            document.getElementById('demandCost').textContent = (totalPower * 0.15).toFixed(2);
+            
+            // Grid stability calculation
+            const stability = Math.max(0, 100 - (totalPower - 10) * 5);
+            document.getElementById('gridStability').textContent = Math.round(stability) + '%';
+        }
+        
+        // Initialize ML predictions from Python
+        function updateFromMLPredictions(predictions) {
+            Object.entries(predictions).forEach(([appliance, data]) => {
+                if (appliances[appliance]) {
+                    appliances[appliance].status = data.should_run || false;
+                    const button = document.getElementById(`btn_${appliance}`);
+                    if (appliances[appliance].status) {
+                        button.classList.add('active');
+                    } else {
+                        button.classList.remove('active');
+                    }
+                }
+            });
+            updatePowerDisplay();
+        }
+        
+        // Animation loop
+        function animate() {
+            animationFrame++;
+            drawCircuit();
+            requestAnimationFrame(animate);
+        }
+        
+        // Start animation
+        animate();
+        updatePowerDisplay();
+        
+        // Simulate random power fluctuations
+        setInterval(() => {
+            Object.values(appliances).forEach(app => {
+                if (app.status) {
+                    // Add small random variations to power consumption
+                    const variation = (Math.random() - 0.5) * 0.2;
+                    app.power = Math.max(0.1, app.power + variation);
+                }
+            });
+            updatePowerDisplay();
+        }, 2000);
+        
+            </script>
+        </body>
+        </html>
+        

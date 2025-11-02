@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "author": "Smart Energy Scheduler - ESP32 Edition",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fridge",
+      "top": -67.2,
+      "left": 384,
+      "attrs": {
+        "color": "blue",
+        "label": "FRIDGE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fridge",
+      "top": -48,
+      "left": 288,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_tv",
+      "top": -28.8,
+      "left": 384,
+      "attrs": {
+        "color": "purple",
+        "label": "TV"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_tv",
+      "top": -9.6,
+      "left": 288,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_washing",
+      "top": 9.6,
+      "left": 384,
+      "attrs": {
+        "color": "cyan",
+        "label": "WASHING"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_washing",
+      "top": 28.8,
+      "left": 288,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": 48,
+      "left": 384,
+      "attrs": {
+        "color": "green",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 67.2,
+      "left": 288,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_charger",
+      "top": 86.4,
+      "left": 384,
+      "attrs": {
+        "color": "orange",
+        "label": "CHARGER"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_charger",
+      "top": 105.6,
+      "left": 288,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_light",
+      "top": 124.8,
+      "left": 384,
+      "attrs": {
+        "color": "yellow",
+        "label": "LIGHT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_light",
+      "top": 144,
+      "left": 288,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -153.6,
+      "left": 92.8,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_reset",
+      "top": 240,
+      "left": 96,
+      "attrs": {
+        "color": "red",
+        "label": "RESET"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_status",
+      "top": 240,
+      "left": 192,
+      "attrs": {
+        "color": "green",
+        "label": "STATUS"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_power",
+      "top": 182.4,
+      "left": 460.8,
+      "attrs": {
+        "label": "Power Level"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -96,
+      "left": 460.8,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    ["esp32:TX0", "$serialMonitor:RX", "", []],
+    ["esp32:RX0", "$serialMonitor:TX", "", []],
+    ["esp32:GND.1", "r_fridge:1", "black", ["h0"]],
+    ["r_fridge:2", "led_fridge:A", "blue", ["h0"]],
+    ["led_fridge:C", "esp32:2", "blue", ["h0"]],
+    ["esp32:GND.2", "r_tv:1", "black", ["h0"]],
+    ["r_tv:2", "led_tv:A", "purple", ["h0"]],
+    ["led_tv:C", "esp32:4", "purple", ["h0"]],
+    ["esp32:GND.3", "r_washing:1", "black", ["h0"]],
+    ["r_washing:2", "led_washing:A", "cyan", ["h0"]],
+    ["led_washing:C", "esp32:5", "cyan", ["h0"]],
+    ["esp32:GND.4", "r_fan:1", "black", ["h0"]],
+    ["r_fan:2", "led_fan:A", "green", ["h0"]],
+    ["led_fan:C", "esp32:18", "green", ["h0"]],
+    ["esp32:GND.5", "r_charger:1", "black", ["h0"]],
+    ["r_charger:2", "led_charger:A", "orange", ["h0"]],
+    ["led_charger:C", "esp32:19", "orange", ["h0"]],
+    ["esp32:GND.6", "r_light:1", "black", ["h0"]],
+    ["r_light:2", "led_light:A", "yellow", ["h0"]],
+    ["led_light:C", "esp32:21", "yellow", ["h0"]],
+    ["esp32:3V3", "lcd:VCC", "red", ["h0"]],
+    ["esp32:GND.7", "lcd:GND", "black", ["h0"]],
+    ["esp32:22", "lcd:SDA", "blue", ["h0"]],
+    ["esp32:23", "lcd:SCL", "green", ["h0"]],
+    ["btn_reset:1.l", "esp32:GND.8", "black", ["h0"]],
+    ["btn_reset:2.l", "esp32:35", "red", ["h0"]],
+    ["btn_status:1.l", "esp32:GND.9", "black", ["h0"]],
+    ["btn_status:2.l", "esp32:34", "green", ["h0"]],
+    ["pot_power:GND", "esp32:GND.10", "black", ["h0"]],
+    ["pot_power:VCC", "esp32:3V3.2", "red", ["h0"]],
+    ["pot_power:SIG", "esp32:36", "yellow", ["h0"]],
+    ["dht:VCC", "esp32:3V3.3", "red", ["h0"]],
+    ["dht:GND", "esp32:GND.11", "black", ["h0"]],
+    ["dht:SDA", "esp32:15", "blue", ["h0"]]
+  ],
+  "dependencies": {}
+}

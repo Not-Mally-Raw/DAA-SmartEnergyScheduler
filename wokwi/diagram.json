@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "author": "Smart Energy Scheduler",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 19.2,
+      "left": 96,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fridge",
+      "top": -48,
+      "left": 403.4,
+      "attrs": {
+        "color": "blue",
+        "label": "FRIDGE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fridge",
+      "top": -28.8,
+      "left": 326.4,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_tv",
+      "top": -9.6,
+      "left": 403.4,
+      "attrs": {
+        "color": "red",
+        "label": "TV"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_tv",
+      "top": 9.6,
+      "left": 326.4,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_washing",
+      "top": 28.8,
+      "left": 403.4,
+      "attrs": {
+        "color": "green",
+        "label": "WASHING_MACHINE"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_washing",
+      "top": 48,
+      "left": 326.4,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_fan",
+      "top": 67.2,
+      "left": 403.4,
+      "attrs": {
+        "color": "yellow",
+        "label": "FAN"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan",
+      "top": 86.4,
+      "left": 326.4,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_mobile",
+      "top": 105.6,
+      "left": 403.4,
+      "attrs": {
+        "color": "orange",
+        "label": "MOBILE_CHARGER"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_mobile",
+      "top": 124.8,
+      "left": 326.4,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_light",
+      "top": 144,
+      "left": 403.4,
+      "attrs": {
+        "color": "white",
+        "label": "LIGHT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_light",
+      "top": 163.2,
+      "left": 326.4,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "uno:2",
+      "r_fridge:1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_fridge:2",
+      "led_fridge:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_fridge:C",
+      "uno:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "uno:3",
+      "r_tv:1",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_tv:2",
+      "led_tv:A",
+      "red",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_tv:C",
+      "uno:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "uno:4",
+      "r_washing:1",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_washing:2",
+      "led_washing:A",
+      "green",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_washing:C",
+      "uno:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "uno:5",
+      "r_fan:1",
+      "yellow",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_fan:2",
+      "led_fan:A",
+      "yellow",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_fan:C",
+      "uno:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "uno:6",
+      "r_mobile:1",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_mobile:2",
+      "led_mobile:A",
+      "orange",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_mobile:C",
+      "uno:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "uno:7",
+      "r_light:1",
+      "white",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "r_light:2",
+      "led_light:A",
+      "white",
+      [
+        "h0"
+      ]
+    ],
+    [
+      "led_light:C",
+      "uno:GND.1",
+      "black",
+      [
+        "h0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}

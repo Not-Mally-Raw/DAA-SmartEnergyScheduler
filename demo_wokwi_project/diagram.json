@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "author": "Smart Grid ML System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_washer",
+      "top": 100,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_washer",
+      "top": 100,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_washer",
+      "top": 100,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_dryer",
+      "top": 160,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_dryer",
+      "top": 160,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_dryer",
+      "top": 160,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_dishwasher",
+      "top": 220,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_dishwasher",
+      "top": 220,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_dishwasher",
+      "top": 220,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ac",
+      "top": 280,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ac",
+      "top": 280,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_ac",
+      "top": 280,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_water_heater",
+      "top": 340,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_water_heater",
+      "top": 340,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_water_heater",
+      "top": 340,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ev_charger",
+      "top": 400,
+      "left": 300,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ev_charger",
+      "top": 400,
+      "left": 350,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_ev_charger",
+      "top": 400,
+      "left": 450,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-analog-joystick",
+      "id": "power_sensor",
+      "top": 500,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "voltage_sensor",
+      "top": 500,
+      "left": 450,
+      "attrs": {
+        "value": "50000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp32:D2",
+      "r_washer:1",
+      "green",
+      []
+    ],
+    [
+      "r_washer:2",
+      "led_washer:A",
+      "green",
+      []
+    ],
+    [
+      "led_washer:C",
+      "esp32:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:D22",
+      "relay_washer:IN",
+      "blue",
+      []
+    ],
+    [
+      "relay_washer:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "relay_washer:GND",
+      "esp32:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp32:D4",
+      "r_dryer:1",
+      "green",
+      []
+    ],
+    [
+      "r_dryer:2",
+      "led_dryer:A",
+      "green",
+      []
+    ],
+    [
+      "led_dryer:C",
+      "esp32:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:D23",
+      "relay_dryer:IN",
+      "blue",
+      []
+    ],
+    [
+      "relay_dryer:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "relay_dryer:GND",
+      "esp32:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp32:D5",
+      "r_dishwasher:1",
+      "green",
+      []
+    ],
+    [
+      "r_dishwasher:2",
+      "led_dishwasher:A",
+      "green",
+      []
+    ],
+    [
+      "led_dishwasher:C",
+      "esp32:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:D21",
+      "relay_dishwasher:IN",
+      "blue",
+      []
+    ],
+    [
+      "relay_dishwasher:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "relay_dishwasher:GND",
+      "esp32:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp32:D18",
+      "r_ac:1",
+      "green",
+      []
+    ],
+    [
+      "r_ac:2",
+      "led_ac:A",
+      "green",
+      []
+    ],
+    [
+      "led_ac:C",
+      "esp32:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:D19",
+      "relay_ac:IN",
+      "blue",
+      []
+    ],
+    [
+      "relay_ac:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "relay_ac:GND",
+      "esp32:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp32:D16",
+      "r_water_heater:1",
+      "green",
+      []
+    ],
+    [
+      "r_water_heater:2",
+      "led_water_heater:A",
+      "green",
+      []
+    ],
+    [
+      "led_water_heater:C",
+      "esp32:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:D17",
+      "relay_water_heater:IN",
+      "blue",
+      []
+    ],
+    [
+      "relay_water_heater:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "relay_water_heater:GND",
+      "esp32:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp32:D25",
+      "r_ev_charger:1",
+      "green",
+      []
+    ],
+    [
+      "r_ev_charger:2",
+      "led_ev_charger:A",
+      "green",
+      []
+    ],
+    [
+      "led_ev_charger:C",
+      "esp32:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp32:D26",
+      "relay_ev_charger:IN",
+      "blue",
+      []
+    ],
+    [
+      "relay_ev_charger:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "relay_ev_charger:GND",
+      "esp32:GND.2",
+      "black",
+      []
+    ],
+    [
+      "esp32:A0",
+      "power_sensor:VRX",
+      "yellow",
+      []
+    ],
+    [
+      "esp32:A3",
+      "voltage_sensor:SIG",
+      "orange",
+      []
+    ],
+    [
+      "power_sensor:+5V",
+      "esp32:VIN",
+      "red",
+      []
+    ],
+    [
+      "power_sensor:GND",
+      "esp32:GND.3",
+      "black",
+      []
+    ],
+    [
+      "voltage_sensor:VCC",
+      "esp32:3V3",
+      "red",
+      []
+    ],
+    [
+      "voltage_sensor:GND",
+      "esp32:GND.4",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
